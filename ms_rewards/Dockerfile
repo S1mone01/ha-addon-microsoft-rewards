@@ -5,7 +5,7 @@ LABEL \
     io.hass.description="Microsoft Rewards automation in pure API/HTTP mode using pre-loaded sessions" \
     io.hass.arch="aarch64|amd64" \
     io.hass.type="addon" \
-    io.hass.version="5.0.0"
+    io.hass.version="5.0.1"
 
 ENV CONFIG_REWARDS_MODE="api" \
     FORCE_HEADLESS="1"

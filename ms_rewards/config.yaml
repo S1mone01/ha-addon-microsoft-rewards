@@ -1,5 +1,5 @@
 name: Microsoft Rewards Script (v5 API)
-version: "5.0.0"
+version: "5.0.1"
 slug: ms_rewards
 description: >-
   Microsoft Rewards automation (TheNetsky v5) in pure API/HTTP mode without
@@ -134,12 +134,12 @@ schema:
   api_mode: bool
   api_token: password?
   discord_enabled: bool
-  discord_url: url?
+  discord_url: str?
   telegram_enabled: bool
   telegram_bot_token: password?
   telegram_chat_id: str?
   ntfy_enabled: bool
-  ntfy_url: url?
+  ntfy_url: str?
   ntfy_topic: str?
   ntfy_token: password?
   ntfy_title: str?
