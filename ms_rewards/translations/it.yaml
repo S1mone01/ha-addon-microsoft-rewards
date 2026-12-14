@@ -1,0 +1,179 @@
+configuration:
+  accounts:
+    name: Account Microsoft
+    description: >-
+      Elenco degli account Microsoft Rewards. Ogni account deve avere una
+      sessione pre-caricata in /config/sessions/sessions.db.
+  timezone:
+    name: Fuso orario
+    description: Fuso orario IANA per lo scheduler CRON e i log (es. Europe/Rome).
+  country:
+    name: Paese predefinito
+    description: Codice paese ISO a 2 lettere (es. IT) oppure "auto".
+  language:
+    name: Lingua predefinita
+    description: Tag lingua BCP 47 predefinito (es. it-IT).
+  cron_schedule:
+    name: Pianificazione CRON
+    description: Espressione CRON a 5 campi per l'esecuzione giornaliera (es. 0 7 * * *).
+  run_on_start:
+    name: Esegui all'avvio
+    description: Avvia subito una sessione di raccolta punti quando l'add-on parte.
+  skip_random_sleep:
+    name: Salta attesa casuale
+    description: Disabilita il ritardo casuale prima delle esecuzioni pianificate via CRON.
+  min_sleep_minutes:
+    name: Attesa casuale minima (minuti)
+    description: Ritardo minimo in minuti prima dell'avvio di una esecuzione CRON.
+  max_sleep_minutes:
+    name: Attesa casuale massima (minuti)
+    description: Ritardo massimo in minuti prima dell'avvio di una esecuzione CRON.
+  clusters:
+    name: Cluster paralleli
+    description: Numero di worker paralleli (consigliato 1 su Raspberry Pi).
+  debug_logs:
+    name: Log di debug
+    description: Abilita log dettagliati di debug nella console dell'add-on.
+  error_diagnostics:
+    name: Diagnostica errori
+    description: Salva file diagnostici in /config/diagnostics in caso di errore.
+  ensure_streak_protection:
+    name: Protezione serie (Streak)
+    description: Mantiene attiva la protezione della serie giornaliera quando disponibile.
+  auto_claim_punchcard_rewards:
+    name: Riscatto automatico Punchcard
+    description: Riscatta automaticamente i premi delle punchcard completate.
+  skip_non_point_tasks:
+    name: Salta attività senza punti
+    description: Ignora le attività che non assegnano punti Rewards.
+  continue_on_bot_warning:
+    name: Continua su avviso bot
+    description: Prosegue anche se Microsoft segnala un avviso bot (sconsigliato).
+  global_timeout_sec:
+    name: Timeout globale (secondi)
+    description: Timeout massimo in secondi per richieste HTTP e attività.
+  account_delay_min_sec:
+    name: Ritardo tra account min (secondi)
+    description: Pausa minima in secondi tra un account e il successivo.
+  account_delay_max_sec:
+    name: Ritardo tra account max (secondi)
+    description: Pausa massima in secondi tra un account e il successivo.
+  task_delay_min_sec:
+    name: Ritardo tra attività min (secondi)
+    description: Pausa minima in secondi tra un'attività e la successiva.
+  task_delay_max_sec:
+    name: Ritardo tra attività max (secondi)
+    description: Pausa massima in secondi tra un'attività e la successiva.
+  search_delay_min_sec:
+    name: Ritardo tra ricerche min (secondi)
+    description: Pausa minima in secondi tra una ricerca Bing API e la successiva.
+  search_delay_max_sec:
+    name: Ritardo tra ricerche max (secondi)
+    description: Pausa massima in secondi tra una ricerca Bing API e la successiva.
+  read_delay_min_sec:
+    name: Ritardo Read-to-Earn min (secondi)
+    description: Pausa minima in secondi tra gli articoli Read-to-Earn.
+  read_delay_max_sec:
+    name: Ritardo Read-to-Earn max (secondi)
+    description: Pausa massima in secondi tra gli articoli Read-to-Earn.
+  search_result_visit_time_sec:
+    name: Durata visita risultato (secondi)
+    description: Durata simulata di permanenza su un risultato di ricerca.
+  do_daily_set:
+    name: Daily Set
+    description: Completa le attività del Daily Set (sondaggi, quiz, link giornalieri).
+  do_more_promotions:
+    name: Altre promozioni e Quiz
+    description: Completa le promozioni aggiuntive e i quiz nella dashboard.
+  do_claim_bonus_points:
+    name: Riscatta punti bonus
+    description: Riscatta i riquadri con punti bonus disponibili.
+  do_punch_cards:
+    name: Punch Cards
+    description: Completa le attività delle Punch Card attive.
+  do_app_promotions:
+    name: Promozioni App
+    description: Completa le promozioni dell'app Microsoft Rewards via API.
+  do_desktop_search:
+    name: Ricerche Desktop
+    description: Esegue le ricerche Bing Desktop via API (quota letta dall'account).
+  do_mobile_search:
+    name: Ricerche Mobile
+    description: Esegue le ricerche Bing Mobile via API (quota letta dall'account).
+  do_bonus_searches:
+    name: Ricerche Bonus
+    description: Esegue ricerche bonus aggiuntive oltre alla quota giornaliera.
+  do_daily_checkin:
+    name: Check-in giornaliero
+    description: Esegue il check-in giornaliero Microsoft Rewards.
+  do_read_to_earn:
+    name: Read to Earn
+    description: Esegue la lettura articoli Read-to-Earn via API.
+  do_activate_search_perk:
+    name: Attiva Search Perk
+    description: Attiva automaticamente il bonus Search Perk quando disponibile.
+  activity_url_reward:
+    name: Attività URL Reward
+    description: Abilita le promozioni di tipo URL reward.
+  activity_search_on_bing:
+    name: Attività Search on Bing
+    description: Abilita le promozioni di tipo ricerca su Bing.
+  max_bonus_searches:
+    name: Max ricerche bonus
+    description: Numero massimo di ricerche bonus se Ricerche Bonus è attivo.
+  max_search_on_bing_attempts:
+    name: Tentativi max Search-on-Bing
+    description: Numero massimo di tentativi per le attività Search-on-Bing.
+  run_on_zero_points:
+    name: Esegui con 0 punti
+    description: Continua a eseguire ricerche anche se non ci sono più punti da guadagnare.
+  use_account_locale:
+    name: Usa lingua/paese account
+    description: Usa la lingua dell'account per generare le query di ricerca.
+  parallel_searching:
+    name: Ricerche parallele
+    description: Esegue ricerche desktop e mobile in parallelo.
+  cluster_search:
+    name: Ricerche su cluster
+    description: Distribuisce le ricerche tra i cluster configurati.
+  api_mode:
+    name: Abilita Control API
+    description: Avvia il server HTTP Control API sulla porta 3000.
+  api_token:
+    name: Token Control API
+    description: Token Bearer / X-API-Key obbligatorio quando Control API è attiva.
+  discord_enabled:
+    name: Notifiche Discord attive
+    description: Invia notifiche dei log tramite webhook Discord.
+  discord_url:
+    name: URL Webhook Discord
+    description: Indirizzo URL del webhook Discord.
+  telegram_enabled:
+    name: Notifiche Telegram attive
+    description: Invia notifiche dei log tramite Bot Telegram.
+  telegram_bot_token:
+    name: Token Bot Telegram
+    description: Token del bot ottenuto da @BotFather.
+  telegram_chat_id:
+    name: Chat ID Telegram
+    description: ID della chat o utente destinatario su Telegram.
+  ntfy_enabled:
+    name: Notifiche ntfy attive
+    description: Invia notifiche dei log verso un server ntfy.
+  ntfy_url:
+    name: URL Server ntfy
+    description: URL base del server ntfy (es. https://ntfy.sh).
+  ntfy_topic:
+    name: Topic ntfy
+    description: Nome del topic ntfy.
+  ntfy_token:
+    name: Token ntfy
+    description: Token di autenticazione opzionale per topic ntfy protetti.
+  ntfy_title:
+    name: Titolo ntfy
+    description: Titolo delle notifiche inviate via ntfy.
+  ntfy_priority:
+    name: Priorità ntfy
+    description: Priorità della notifica da 1 (minima) a 5 (massima).
+network:
+  3000/tcp: Porta HTTP della Control API

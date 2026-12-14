@@ -1,0 +1,146 @@
+name: Microsoft Rewards Script (v5 API)
+version: "5.0.0"
+slug: ms_rewards
+description: >-
+  Microsoft Rewards automation (TheNetsky v5) in pure API/HTTP mode without
+  browser/Chromium, using pre-loaded sessions and exposing the Control API.
+url: https://github.com/TheNetsky/Microsoft-Rewards-Script/tree/v5
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: services
+boot: auto
+map:
+  - addon_config:rw
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: Microsoft Rewards Control API
+options:
+  accounts:
+    - email: ""
+      geo_locale: "IT"
+      lang_code: "it-IT"
+  timezone: "Europe/Rome"
+  country: "IT"
+  language: "it-IT"
+  cron_schedule: "0 7 * * *"
+  run_on_start: true
+  skip_random_sleep: false
+  min_sleep_minutes: 5
+  max_sleep_minutes: 50
+  clusters: 1
+  debug_logs: false
+  error_diagnostics: false
+  ensure_streak_protection: true
+  auto_claim_punchcard_rewards: false
+  skip_non_point_tasks: true
+  continue_on_bot_warning: false
+  global_timeout_sec: 30
+  account_delay_min_sec: 60
+  account_delay_max_sec: 180
+  task_delay_min_sec: 15
+  task_delay_max_sec: 30
+  search_delay_min_sec: 30
+  search_delay_max_sec: 60
+  read_delay_min_sec: 30
+  read_delay_max_sec: 60
+  search_result_visit_time_sec: 10
+  do_daily_set: true
+  do_more_promotions: true
+  do_claim_bonus_points: true
+  do_punch_cards: true
+  do_app_promotions: true
+  do_desktop_search: true
+  do_mobile_search: true
+  do_bonus_searches: false
+  do_daily_checkin: true
+  do_read_to_earn: true
+  do_activate_search_perk: true
+  activity_url_reward: true
+  activity_search_on_bing: true
+  max_bonus_searches: 110
+  max_search_on_bing_attempts: 3
+  run_on_zero_points: false
+  use_account_locale: true
+  parallel_searching: true
+  cluster_search: true
+  api_mode: true
+  api_token: ""
+  discord_enabled: false
+  discord_url: ""
+  telegram_enabled: false
+  telegram_bot_token: ""
+  telegram_chat_id: ""
+  ntfy_enabled: false
+  ntfy_url: ""
+  ntfy_topic: ""
+  ntfy_token: ""
+  ntfy_title: "Microsoft-Rewards-Script"
+  ntfy_priority: 3
+schema:
+  accounts:
+    - email: email
+      password: password?
+      totp_secret: password?
+      recovery_email: email?
+      geo_locale: str?
+      lang_code: str?
+  timezone: str
+  country: str
+  language: str
+  cron_schedule: str
+  run_on_start: bool
+  skip_random_sleep: bool
+  min_sleep_minutes: int(0,120)
+  max_sleep_minutes: int(0,180)
+  clusters: int(1,8)
+  debug_logs: bool
+  error_diagnostics: bool
+  ensure_streak_protection: bool
+  auto_claim_punchcard_rewards: bool
+  skip_non_point_tasks: bool
+  continue_on_bot_warning: bool
+  global_timeout_sec: int(5,300)
+  account_delay_min_sec: int(0,3600)
+  account_delay_max_sec: int(0,3600)
+  task_delay_min_sec: int(0,600)
+  task_delay_max_sec: int(0,600)
+  search_delay_min_sec: int(1,600)
+  search_delay_max_sec: int(1,600)
+  read_delay_min_sec: int(1,600)
+  read_delay_max_sec: int(1,600)
+  search_result_visit_time_sec: int(1,120)
+  do_daily_set: bool
+  do_more_promotions: bool
+  do_claim_bonus_points: bool
+  do_punch_cards: bool
+  do_app_promotions: bool
+  do_desktop_search: bool
+  do_mobile_search: bool
+  do_bonus_searches: bool
+  do_daily_checkin: bool
+  do_read_to_earn: bool
+  do_activate_search_perk: bool
+  activity_url_reward: bool
+  activity_search_on_bing: bool
+  max_bonus_searches: int(0,1000)
+  max_search_on_bing_attempts: int(1,20)
+  run_on_zero_points: bool
+  use_account_locale: bool
+  parallel_searching: bool
+  cluster_search: bool
+  api_mode: bool
+  api_token: password?
+  discord_enabled: bool
+  discord_url: url?
+  telegram_enabled: bool
+  telegram_bot_token: password?
+  telegram_chat_id: str?
+  ntfy_enabled: bool
+  ntfy_url: url?
+  ntfy_topic: str?
+  ntfy_token: password?
+  ntfy_title: str?
+  ntfy_priority: int(1,5)

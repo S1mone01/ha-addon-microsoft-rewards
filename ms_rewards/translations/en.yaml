@@ -1,0 +1,179 @@
+configuration:
+  accounts:
+    name: Accounts
+    description: >-
+      Microsoft Rewards accounts to run. Each account must already have a
+      pre-loaded session in /config/sessions/sessions.db.
+  timezone:
+    name: Timezone
+    description: IANA timezone used for the CRON scheduler and logs (e.g. Europe/Rome).
+  country:
+    name: Default Country
+    description: Default two-letter country code (e.g. IT) or "auto".
+  language:
+    name: Default Language
+    description: Default BCP 47 language tag (e.g. it-IT).
+  cron_schedule:
+    name: CRON Schedule
+    description: Standard 5-field CRON expression for daily automatic runs (e.g. 0 7 * * *).
+  run_on_start:
+    name: Run on Start
+    description: Start a rewards run immediately when the add-on starts.
+  skip_random_sleep:
+    name: Skip Random Sleep
+    description: Skip the random pre-run delay on scheduled CRON executions.
+  min_sleep_minutes:
+    name: Min Random Sleep (minutes)
+    description: Minimum random delay in minutes before a scheduled CRON run starts.
+  max_sleep_minutes:
+    name: Max Random Sleep (minutes)
+    description: Maximum random delay in minutes before a scheduled CRON run starts.
+  clusters:
+    name: Clusters
+    description: Number of parallel worker clusters (1 recommended on Raspberry Pi).
+  debug_logs:
+    name: Debug Logs
+    description: Enable verbose debug logging in the add-on logs.
+  error_diagnostics:
+    name: Error Diagnostics
+    description: Save diagnostic error dumps into /config/diagnostics on failures.
+  ensure_streak_protection:
+    name: Ensure Streak Protection
+    description: Keep Microsoft Rewards streak protection enabled when available.
+  auto_claim_punchcard_rewards:
+    name: Auto-Claim Punchcard Rewards
+    description: Automatically claim completed punchcard rewards.
+  skip_non_point_tasks:
+    name: Skip Non-Point Tasks
+    description: Skip tasks that do not award Microsoft Rewards points.
+  continue_on_bot_warning:
+    name: Continue on Bot Warning
+    description: Continue execution if Microsoft reports a bot warning (not recommended).
+  global_timeout_sec:
+    name: Global Timeout (seconds)
+    description: Maximum HTTP/task timeout in seconds.
+  account_delay_min_sec:
+    name: Account Delay Min (seconds)
+    description: Minimum delay in seconds between switching accounts.
+  account_delay_max_sec:
+    name: Account Delay Max (seconds)
+    description: Maximum delay in seconds between switching accounts.
+  task_delay_min_sec:
+    name: Task Delay Min (seconds)
+    description: Minimum delay in seconds between reward tasks.
+  task_delay_max_sec:
+    name: Task Delay Max (seconds)
+    description: Maximum delay in seconds between reward tasks.
+  search_delay_min_sec:
+    name: Search Delay Min (seconds)
+    description: Minimum delay in seconds between Bing API searches.
+  search_delay_max_sec:
+    name: Search Delay Max (seconds)
+    description: Maximum delay in seconds between Bing API searches.
+  read_delay_min_sec:
+    name: Read Delay Min (seconds)
+    description: Minimum delay in seconds between Read-to-Earn articles.
+  read_delay_max_sec:
+    name: Read Delay Max (seconds)
+    description: Maximum delay in seconds between Read-to-Earn articles.
+  search_result_visit_time_sec:
+    name: Search Result Visit Time (seconds)
+    description: Simulated visit duration in seconds per search result.
+  do_daily_set:
+    name: Daily Set
+    description: Complete Daily Set tasks (polls, quizzes, daily links).
+  do_more_promotions:
+    name: More Promotions
+    description: Complete More Promotions and quiz activities on the dashboard.
+  do_claim_bonus_points:
+    name: Claim Bonus Points
+    description: Claim available bonus point tiles.
+  do_punch_cards:
+    name: Punch Cards
+    description: Complete active Punch Card activities.
+  do_app_promotions:
+    name: App Promotions
+    description: Complete Microsoft Rewards App promotions via API.
+  do_desktop_search:
+    name: Desktop Search
+    description: Run daily Desktop Bing searches via API (quota read from account).
+  do_mobile_search:
+    name: Mobile Search
+    description: Run daily Mobile Bing searches via API (quota read from account).
+  do_bonus_searches:
+    name: Bonus Searches
+    description: Run additional bonus searches beyond the base daily quota.
+  do_daily_checkin:
+    name: Daily Check-In
+    description: Perform the daily check-in activity.
+  do_read_to_earn:
+    name: Read to Earn
+    description: Perform Read-to-Earn news article tasks via API.
+  do_activate_search_perk:
+    name: Activate Search Perk
+    description: Automatically activate the search perk when available.
+  activity_url_reward:
+    name: Activity URL Reward
+    description: Enable URL reward promotion activities.
+  activity_search_on_bing:
+    name: Activity Search on Bing
+    description: Enable Search-on-Bing promotion activities.
+  max_bonus_searches:
+    name: Max Bonus Searches
+    description: Maximum number of bonus searches when Bonus Searches is enabled.
+  max_search_on_bing_attempts:
+    name: Max Search-on-Bing Attempts
+    description: Maximum retry attempts for Search-on-Bing activities.
+  run_on_zero_points:
+    name: Run on Zero Points
+    description: Continue running searches even if no points are left to earn.
+  use_account_locale:
+    name: Use Account Locale
+    description: Use each account's locale for search query sources.
+  parallel_searching:
+    name: Parallel Searching
+    description: Run desktop and mobile searches in parallel.
+  cluster_search:
+    name: Cluster Search
+    description: Distribute search tasks across worker clusters.
+  api_mode:
+    name: Control API Enabled
+    description: Start the Control API HTTP server on port 3000.
+  api_token:
+    name: Control API Token
+    description: Bearer / X-API-Key token required when Control API is enabled.
+  discord_enabled:
+    name: Discord Webhook Enabled
+    description: Send log notifications to a Discord webhook.
+  discord_url:
+    name: Discord Webhook URL
+    description: Discord webhook endpoint URL.
+  telegram_enabled:
+    name: Telegram Notifications Enabled
+    description: Send log notifications via Telegram Bot API.
+  telegram_bot_token:
+    name: Telegram Bot Token
+    description: Bot token from @BotFather.
+  telegram_chat_id:
+    name: Telegram Chat ID
+    description: Target Telegram chat or user ID.
+  ntfy_enabled:
+    name: ntfy Notifications Enabled
+    description: Send log notifications to an ntfy server.
+  ntfy_url:
+    name: ntfy Server URL
+    description: Base URL of your ntfy server (e.g. https://ntfy.sh).
+  ntfy_topic:
+    name: ntfy Topic
+    description: ntfy topic name.
+  ntfy_token:
+    name: ntfy Access Token
+    description: Optional ntfy bearer token for protected topics.
+  ntfy_title:
+    name: ntfy Title
+    description: Notification title for ntfy messages.
+  ntfy_priority:
+    name: ntfy Priority
+    description: Notification priority from 1 (min) to 5 (max).
+network:
+  3000/tcp: Control API HTTP port
